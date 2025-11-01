@@ -1,0 +1,403 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f7f7f7;
+}
+
+header {
+    background: #2c3e50;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* 🌟 SOLUCIÓN: Empuja el header hacia abajo para que el footer no lo tape 🌟 */
+    margin-top: 80px; 
+}
+
+/* 🔹 Logo + texto en el encabezado */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 50px; 
+    height: 50px;
+    border-radius: 12px;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.25);
+}
+
+/* 🔹 Carrito */
+.cart {
+    cursor: pointer;
+    background: #1abc9c;
+    padding: 8px 12px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.cart:hover {
+    background: #16a085;
+}
+
+/* 🔹 Contenido principal - DISPOSICIÓN HORIZONTAL */
+.products {
+    display: flex;
+    flex-direction: row; /* ⬅️ HORIZONTALES */
+    flex-wrap: wrap;     /* Permite que pasen a la siguiente línea */
+    justify-content: center; /* Centra los productos */
+    gap: 20px;
+    padding: 20px;
+}
+
+/* 🔹 Tarjeta de producto: TAMAÑO UNIFORME Y REDUCIDO */
+.product {
+    display: block; 
+    width: 250px; /* Ancho fijo para la tarjeta */
+    height: 350px; /* Altura fija para la tarjeta */
+    text-align: center;
+    
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.product img {
+    width: 100%; 
+    height: 150px; 
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.product-info {
+    flex: 1;
+}
+
+.product-info h3 {
+    margin: 10px 0 10px; 
+    font-size: 1.1em;
+    height: 2.2em; 
+    overflow: hidden;
+}
+
+.product-info p {
+    margin: 5px 0;
+}
+
+/* 🔹 Botones */
+button {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #219150;
+}
+
+/* 🔹 Modales */
+.cart-modal {
+    position: fixed;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 150;
+}
+
+.product-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.product-modal,
+.cart-modal {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-modal:not(.hidden),
+.cart-modal:not(.hidden) {
+    opacity: 1;
+}
+
+.product-modal.hidden,
+.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.modal-content img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    background: black;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    z-index: 10000;
+}
+
+.close-btn:hover {
+    background: #fff;
+    color: black;
+    border: 1px solid black;
+}
+
+/* 🔹 Animaciones */
+.cart-item.fade-out {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.cart.bounce {
+    animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.3); }
+    60% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+/* 🚀 FOOTER CORREGIDO: FIJO EN LA PARTE SUPERIOR */
+footer {
+    position: fixed; 
+    top: 0;          
+    width: 100%;    
+    z-index: 100;    
+
+    background-color: #000; 
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+    margin: 0;
+    border: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+/* 🟢 Botón flotante de WhatsApp */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 25px;
+    right: 25px;
+    background-color: #25D366;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float img {
+    width: 35px;
+    height: 35px;
+    filter: brightness(0) invert(1);
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* 🚀 ESTILOS PARA LA PANTALLA DE CARGA (SPLASH SCREEN) */
+
+/* Base de la Pantalla de Carga */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    overflow: hidden;
+    color: white;
+    flex-direction: column;
+}
+
+.preloader-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.preloader-logo {
+    width: 200px; /* Logo más grande */
+    height: 200px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 5px;
+}
+
+#preloader h1 {
+    font-size: 3em;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 💡 ESTILOS NEÓN PARA "¡Bienvenidos!" (h2) */
+.preloader-content h1 {
+    font-size: 2.5em; 
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #fff; 
+    letter-spacing: 5px;
+    text-shadow: 0 0 10px #ffffff, 
+                 0 0 20px #ffffff;
+    animation: neon-blink 0.8s infinite alternate; 
+}
+
+/* Animación de Salida (Fade Out) */
+.fade-out {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+}
+
+/* --- ANIMACIÓN DE LOS PUNTOS DE CARGA Y NEÓN --- */
+.loading-dots {
+    display: inline-flex;
+    align-items: flex-end;
+    margin-left: 5px;
+    font-size: 0.8em;
+    line-height: 1;
+}
+
+.loading-dots span {
+    display: inline-block;
+    width: 0.3em;
+    height: 0.3em;
+    background-color: white;
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: blink 1.2s infinite ease-in-out both;
+}
+
+/* Retraso para el efecto secuencial */
+.loading-dots span:nth-child(1) { animation-delay: 0s; }
+.loading-dots span:nth-child(2) { animation-delay: 0.3s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes blink {
+    0%, 80%, 100% { opacity: 0; transform: scale(0.6); }
+    40% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes neon-blink {
+    from {
+        color: #fff;
+        text-shadow: 0 0 5px #fff, 
+                     0 0 10px #fff,
+                     0 0 20px #ffffff, 
+                     0 0 30px #ffffff, 
+                     0 0 40px #fdffff;
+        opacity: 1;
+    }
+    to {
+        color: #ffffff;
+        text-shadow: 0 0 5px #ffffff, 
+                     0 0 10px #feffff;
+        opacity: 0.5;
+    }
+}
+
+/* ===================================== */
+/* 🔔 ESTILOS DE NOTIFICACIÓN FLOTANTE (TOAST) */
+/* ===================================== */
+#notification-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100000;
+}
+
+.toast-notification {
+    background-color: #2c3e50; /* Color oscuro como tu header */
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    margin-bottom: 10px;
+    opacity: 0; /* Inicia invisible */
+    transition: opacity 0.5s, transform 0.5s;
+    transform: translateX(100%); /* Inicia fuera de la pantalla */
+    font-weight: bold;
+}
+
+.toast-notification.show {
+    opacity: 1;
+    transform: translateX(0); /* Se desliza hacia adentro */
+}
